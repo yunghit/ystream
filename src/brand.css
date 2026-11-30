@@ -14,3 +14,4 @@ nav button{position:relative;transition:color .2s,background .2s;border-radius:9
 header .header-actions .signout{width:auto!important;height:auto!important;display:inline-flex!important;align-items:center;gap:7px;padding:9px 12px;border:1px solid #395277;border-radius:8px;color:#dceaff;font-size:13px;white-space:nowrap}
 header .header-actions .signout span{display:inline;width:auto;height:auto;border-radius:0;background:none;color:inherit;font:inherit}
 @media(max-width:780px){header .header-actions .signout svg{display:block}header .header-actions .signout{padding:8px}}
+.auth-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px}.auth-links button{color:#a5d3ff;font-size:13px;text-decoration:underline;text-underline-offset:3px}.form-success{background:#123b30;border:1px solid #287d60;color:#b4f6dd;padding:10px;border-radius:6px;font-size:13px;line-height:1.5}

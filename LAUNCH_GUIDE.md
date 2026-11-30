@@ -21,7 +21,11 @@ Create free accounts for [GitHub](https://github.com/) and either [Vercel](https
 
 For a large upload, GitHub Desktop’s **Add local repository → Publish repository** flow is easier; it does not require you to run the app locally.
 
-## Step 3: Publish the website with Vercel
+## Step 3: Put the backend online first
+
+Follow [BACKEND_DEPLOY.md](BACKEND_DEPLOY.md) to deploy the API on Render and create your administrator account. Keep its URL ready for the next step.
+
+## Step 4: Publish the website with Vercel
 
 1. Go to [Vercel](https://vercel.com/new) and sign in with GitHub.
 2. Find the `ystream` repository and click **Import**.
@@ -29,6 +33,7 @@ For a large upload, GitHub Desktop’s **Add local repository → Publish reposi
 4. Under **Environment Variables**, leave values blank for the built-in catalog, or add only public configuration you need:
 
    ```dotenv
+   VITE_BACKEND_URL=https://your-api.onrender.com
    VITE_TMDB_API_KEY=your_tmdb_key
    VITE_ANILIST_ENABLED=true
    VITE_JIKAN_ENABLED=true
@@ -48,14 +53,14 @@ The included `vercel.json` keeps direct links and browser refreshes working.
 3. The included `netlify.toml` already provides the build and redirect settings.
 4. Add required public environment values, then click **Deploy site**.
 
-## Step 4: Publish website updates
+## Step 5: Publish website updates
 
 1. In GitHub, open a file and click the pencil icon to edit it.
 2. Click **Commit changes** when done.
 3. Vercel/Netlify automatically builds and publishes the update.
 4. Open the host’s deployment page to confirm it succeeded, then check the live site.
 
-## Step 5: Create an Android APK online
+## Step 6: Create an Android APK online
 
 1. In GitHub, open the `ystream` repository and go to **Actions**.
 2. Enable workflows if GitHub asks.
@@ -65,7 +70,7 @@ The included `vercel.json` keeps direct links and browser refreshes working.
 
 This produces a private testing APK. For a public store release, use a protected signing key and a release workflow. Never commit a keystore to GitHub.
 
-## Step 6: Public-launch checklist
+## Step 7: Public-launch checklist
 
 - Add server-verified login and admin roles.
 - Use hosted storage for watchlists, progress, rooms, and user data.

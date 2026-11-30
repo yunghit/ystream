@@ -25,3 +25,7 @@ android/.idea/
 
 # Capacitor generated config
 android/app/src/main/assets/capacitor.config.json
+
+# Server data/configuration
+server/data/
+.env.server

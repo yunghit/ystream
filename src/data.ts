@@ -1,6 +1,6 @@
 export type MediaKind = 'movie' | 'series' | 'anime' | 'live';
 export type MediaItem = { id: string; title: string; kind: MediaKind; year: number; rating: number; runtime: string; genres: string[]; description: string; image: string; badge?: string; episodes?: number; streamUrl?: string };
-export type Channel = { id: string; name: string; group: string; country: string; logo: string; now: string; next: string; start: string; end: string };
+export type Channel = { id: string; name: string; group: string; country: string; logo: string; now: string; next: string; start: string; end: string; url?: string };
 
 const image = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
 export const catalog: MediaItem[] = [
@@ -33,7 +33,8 @@ export const parseM3U = (text: string): Channel[] => {
   for (let index=0; index<lines.length; index++) if(lines[index].startsWith('#EXTINF')) {
     const info=lines[index]; const next=lines[index+1]?.trim(); if (!next || next.startsWith('#')) continue;
     const attr=(name:string) => info.match(new RegExp(`${name}="([^"]*)"`))?.[1] || '';
-    parsed.push({ id:`custom-${index}`, name:info.split(',').pop()?.trim() || 'Untitled channel', group:attr('group-title') || 'Imported', country:attr('tvg-country') || 'Global', logo:attr('tvg-logo') || 'TV', now:'User-provided stream', next:'No EPG data', start:'Now', end:'Later' });
+    let url: URL; try { url = new URL(next); if (url.protocol !== 'https:' || url.username || url.password) continue; } catch { continue; }
+    parsed.push({ id:`custom-${index}`, name:info.split(',').pop()?.trim() || 'Untitled channel', group:attr('group-title') || 'Imported', country:attr('tvg-country') || 'Unknown', logo:attr('tvg-logo') || 'TV', now:'No programme information', next:'No EPG data', start:'', end:'', url:url.href });
   } return parsed;
 };
 

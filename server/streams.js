@@ -18,9 +18,10 @@ export function createStreamsRouter({ getStore, sourceStore, auth, adminOnly }) 
       if (server.referer !== undefined && !httpsUrl(server.referer)) return res.status(400).json({ error: 'Referer must be a valid HTTPS URL.' });
       if (server.useProxy !== undefined && typeof server.useProxy !== 'boolean') return res.status(400).json({ error: 'useProxy must be true or false.' });
       if (server.subtitles !== undefined && (!Array.isArray(server.subtitles) || server.subtitles.length > 20 || server.subtitles.some(track => !track || typeof track.label !== 'string' || typeof track.language !== 'string' || !httpsUrl(track.url)))) return res.status(400).json({ error: 'Subtitle tracks require a label, language, and HTTPS URL.' });
-      if (server.mode !== undefined && !['sub', 'dub', 'original'].includes(server.mode)) return res.status(400).json({ error: 'Mode must be sub, dub, or original.' });
+      if (server.mode !== undefined && !['sub', 'dub', 'original', 'multi', 'live'].includes(server.mode)) return res.status(400).json({ error: 'Mode must be sub, dub, original, multi, or live.' });
       if (server.quality !== undefined && (typeof server.quality !== 'string' || server.quality.length > 40)) return res.status(400).json({ error: 'Invalid quality label.' });
       if (server.skipTimes !== undefined && (!server.skipTimes || typeof server.skipTimes !== 'object' || Array.isArray(server.skipTimes) || Object.values(server.skipTimes).some(value => typeof value !== 'number' || !Number.isFinite(value) || value < 0))) return res.status(400).json({ error: 'Skip times must be non-negative numbers in seconds.' });
+      if (server.skipTimes && (('introStart' in server.skipTimes) !== ('introEnd' in server.skipTimes) || ('introStart' in server.skipTimes && server.skipTimes.introEnd <= server.skipTimes.introStart))) return res.status(400).json({ error: 'Provide both intro times, with the end later than the start.' });
       ids.add(server.id);
     }
     const normalized = servers.map(({ id, serverName, mode, quality, url, referer, useProxy, subtitles, skipTimes }) => ({ id, serverName: serverName.trim(), mode, quality, url, referer, useProxy, subtitles, skipTimes }));

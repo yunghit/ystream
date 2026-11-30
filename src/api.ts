@@ -1,6 +1,6 @@
 const baseUrl = (import.meta.env.VITE_BACKEND_URL || '').replace(/\/$/, '');
 export const apiBaseUrl = baseUrl;
-export type StreamSource = { id: string; serverName: string; url: string; streamUrl?: string; isM3u8?: boolean; mode?: 'sub'|'dub'|'original'; quality?: string; referer?: string; useProxy?: boolean; subtitles?: { label: string; language: string; url: string }[]; skipTimes?: Record<string, number> };
+export type StreamSource = { id: string; serverName: string; url: string; streamUrl?: string; isM3u8?: boolean; mode?: 'sub'|'dub'|'original'|'multi'|'live'; quality?: string; referer?: string; useProxy?: boolean; subtitles?: { label: string; language: string; url: string }[]; skipTimes?: Record<string, number> };
 export type Account = { id: string; email: string; name: string; role: 'admin' | 'viewer' };
 type ApiResponse<T> = T & { error?: string };
 

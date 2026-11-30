@@ -19,6 +19,8 @@ test('source management requires admin and validates and returns configured sour
     assert.equal((await fetch(`${base}/api/media/film/servers`)).status, 401);
     assert.equal((await send({ servers: [{ id: 'a', serverName: 'Test', url: 'http://example.com/a.mp4' }] })).status, 400);
     assert.equal((await send({ servers: [{ id: 'a', serverName: 'Test', url: 'https://example.com/a.m3u8', referer: 'http://example.com' }] })).status, 400);
+    assert.equal((await send({ servers: [{ id: 'a', serverName: 'Test', url: 'https://example.com/a.m3u8', skipTimes: { introStart: 20 } }] })).status, 400);
+    assert.equal((await send({ servers: [{ id: 'a', serverName: 'Test', url: 'https://example.com/a.m3u8', skipTimes: { introStart: 30, introEnd: 20 } }] })).status, 400);
     assert.equal((await send({ servers: [{ id: 'a', serverName: 'HD', url: 'https://example.com/a.m3u8?token=1' }] })).status, 200);
     assert.equal(writes, 1);
     const response = await fetch(`${base}/api/media/film/sources`);
@@ -30,5 +32,6 @@ test('source management requires admin and validates and returns configured sour
     assert.equal((await fetch(`${base}/api/media/missing/sources`)).status, 404);
     assert.equal((await send({ servers: [] })).status, 200);
     assert.deepEqual((await (await fetch(`${base}/api/media/film/sources`)).json()).sources, []);
+    assert.equal((await send({ servers: [{ id: 'a', serverName: 'Live', url: 'https://example.com/live.m3u8', mode: 'live', skipTimes: { introStart: 10, introEnd: 30 } }] })).status, 200);
   } finally { await new Promise(resolve => server.close(resolve)); }
 });

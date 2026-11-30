@@ -16,6 +16,7 @@ test('source management requires admin and validates and returns configured sour
   const send = (body, token = 'Bearer test-admin') => fetch(`${base}/api/media/film/servers`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: token }, body: JSON.stringify(body) });
   try {
     assert.equal((await send({ servers: [] }, '')).status, 401);
+    assert.equal((await fetch(`${base}/api/media/film/servers`)).status, 401);
     assert.equal((await send({ servers: [{ id: 'a', serverName: 'Test', url: 'http://example.com/a.mp4' }] })).status, 400);
     assert.equal((await send({ servers: [{ id: 'a', serverName: 'Test', url: 'https://example.com/a.m3u8', referer: 'http://example.com' }] })).status, 400);
     assert.equal((await send({ servers: [{ id: 'a', serverName: 'HD', url: 'https://example.com/a.m3u8?token=1' }] })).status, 200);
@@ -24,6 +25,8 @@ test('source management requires admin and validates and returns configured sour
     const result = await response.json();
     assert.equal(result.sources[0].isM3u8, true);
     assert.equal(result.sources[0].streamUrl, 'https://example.com/a.m3u8?token=1');
+    const adminSources = await fetch(`${base}/api/media/film/servers`, { headers: { Authorization: 'Bearer test-admin' } });
+    assert.equal((await adminSources.json()).servers[0].serverName, 'HD');
     assert.equal((await fetch(`${base}/api/media/missing/sources`)).status, 404);
     assert.equal((await send({ servers: [] })).status, 200);
     assert.deepEqual((await (await fetch(`${base}/api/media/film/sources`)).json()).sources, []);

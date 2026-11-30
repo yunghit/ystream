@@ -1,0 +1,27 @@
+# Dependencies and generated web output
+node_modules/
+dist/
+
+# Local configuration and secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# TypeScript build metadata
+*.tsbuildinfo
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
+
+# Android build outputs and local IDE state
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+
+# Capacitor generated config
+android/app/src/main/assets/capacitor.config.json

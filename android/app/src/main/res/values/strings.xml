@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">YStream</string>
+    <string name="title_activity_main">YStream</string>
+    <string name="package_name">com.ystream.app</string>
+    <string name="custom_url_scheme">com.ystream.app</string>
+</resources>

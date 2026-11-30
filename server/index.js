@@ -7,6 +7,9 @@ import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createStreamsRouter } from './streams.js';
+import { createProxyRouter } from './proxy.js';
+import { createSourceStore } from './source-store.js';
 
 const app = express();
 const port = Number(process.env.PORT || 8787);
@@ -25,6 +28,9 @@ let store = load(); const save = () => writeFileSync(storePath, JSON.stringify(s
 const auth = (req, res, next) => { try { const token = req.headers.authorization?.replace(/^Bearer\s+/i, ''); if (!token) throw new Error(); req.user = jwt.verify(token, secret); next(); } catch { res.status(401).json({ error: 'Sign in required.' }); } };
 const adminOnly = (req, res, next) => req.user.role === 'admin' ? next() : res.status(403).json({ error: 'Administrator access required.' });
 app.use(cors({ origin })); app.use(express.json({ limit: '1mb' }));
+const sourceStore = createSourceStore({ getStore: () => store, save });
+app.use(createStreamsRouter({ getStore: () => store, sourceStore, auth, adminOnly }));
+app.use(createProxyRouter({ getStore: () => store, sourceStore }));
 app.get('/health', (_, res) => res.json({ ok: true, media: store.media.length }));
 app.post('/auth/login', (req, res) => { const user = store.users.find(value => value.email === String(req.body.email || '').toLowerCase()); if (!user || !bcrypt.compareSync(String(req.body.password || ''), user.passwordHash)) return res.status(401).json({ error: 'Incorrect email or password.' }); res.json({ token: tokenFor(user), user: publicUser(user) }); });
 app.get('/auth/me', auth, (req, res) => { const user = store.users.find(value => value.id === req.user.sub); user ? res.json({ user: publicUser(user) }) : res.status(401).json({ error: 'User no longer exists.' }); });
